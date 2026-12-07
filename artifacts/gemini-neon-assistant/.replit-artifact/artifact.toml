@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Gemini Neon Assistant"
+description = "A Gemini-powered database assistant that connects to Neon through its hosted MCP server using a separate read-only OAuth session, so users can ask questions about database schemas and safely run read-only queries."
+version = "1.0.0"
+id = "artifacts/gemini-neon-assistant"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22470
+
+[services.development]
+run = "pnpm --filter @workspace/gemini-neon-assistant run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/gemini-neon-assistant", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/gemini-neon-assistant/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22470"
+BASE_PATH = "/"
